@@ -182,56 +182,6 @@ Die Tabelle unten zeigt die Klassifizierung der einzelnen Zustände auf.
 
 #pagebreak()
 
-
-==== Testdauer
-
-#todo()[Ergänzen]
-/*
-Die Dauer des Tests wird durch die Anzahl der @SDO\-Zugriffe und durch die Wartezeiten nach jedem Pegelwechsel bestimmt. Jeder @SDO\-Zugriff ist ein Roundtrip über den CAN-Bus (Anfrage und Antwort) mit der Dauer $t_"SDO"$.
-
-#figure(
-    caption: "Variablen zur Berechnung der Testdauer",
-    table(
-        columns: (auto, 1fr, auto),
-        align: left,
-        table.header([*Symbol*], [*Bedeutung*], [*Wert*]),
-        [$N$], [IOs pro Brick], [$32$],
-        [$B$], [Anzahl Bricks], [$2$],
-        [$K$], [Bänke pro Brick], [$2$],
-        [$D$], [Richtungen (IO-Brick 1 → IO-Brick 2 und umgekehrt)], [$2$],
-        [$L$], [Getriebene Pegel (`HIGH`, `LOW`)], [$2$],
-        [$t_"SDO"$], [Dauer eines @SDO\-Roundtrips], [$approx 1.12"ms"$ #h(5pt) #footnote[Die Bestimmung von $t_"SDO"$ ist in #text(red)[TODO: Verweis auf Kapitel] beschrieben.]],
-        [$t_"settle"$], [Wartezeit nach einem Pegelwechsel (`IO_SETTLE_TIME`)], [$5"ms"$],
-    )
-)
-
-*Vorbereitung:* Auf beiden Bricks wird die Bankspannung gesetzt (Sollwert und Freigabe pro Bank, also $2K$ Zugriffe) und alle IOs werden als Eingang konfiguriert ($N$ Zugriffe).
-
-*Durchführung:* Pro IO und Richtung wird der Ausgang vorbereitet (Pegel `LOW` vorgeben und auf Ausgang schalten, 2 Zugriffe). Pro Pegel folgen das Setzen des Pegels, das Readback und das Remote-Lesen (3 Zugriffe). Zum Schluss wird der IO wieder als Eingang konfiguriert (1 Zugriff).
-
-*Abschluss:* Alle IOs beider Bricks werden wieder als Eingang konfiguriert ($N$ Zugriffe pro Brick).
-
-$
-  "SDO"_"total" &= underbrace(B (2K + N), "Vorbereitung") + underbrace(N D (3 + 3L), "Durchführung") + underbrace(B N, "Abschluss") \
-  &= 72 + 576 + 64 = 712
-$
-
-
-Die gesamte Testdauer ergibt sich damit zu
-
-$
-  t_"total" &approx "SDO"_"total" dot t_"SDO" + N D L dot t_"settle" \
-  &approx 712 dot t_"SDO" + 640"ms" \
-  &approx 1.44"s"
-$
-
-Die gemessene Testdauer von $1.449 "s"$ stimmt gut mit dieser Abschätzung überein.
-
-*/
-
-#pagebreak()
-
-
 === Umsetzung
 
 Der Test ist in der Klasse ```py DigitalIoLoopbackTest``` umgesetzt. In der Software wird IO-Brick 1 als Tester (Referenz-Brick, Knoten 10) und IO-Brick 2 als Prüfling (Testee, Knoten 11) bezeichnet. Der Test ist als kritisch eingestuft: Schlägt er fehl, werden die nachfolgenden Tests übersprungen, da diese auf funktionierende digitale Ein- und Ausgänge angewiesen sind.
@@ -304,10 +254,6 @@ fault = FAULT_TABLE.get(states, Fault.UNCLASSIFIABLE)
 )
 
 Alle Zustände, die nicht in der Tabelle enthalten sind, werden als `UNCLASSIFIABLE` (unklassifizierbar) eingestuft.
-
-
-
-#pagebreak()
 
 ==== Einschränkungen
 
@@ -774,38 +720,6 @@ IO-Kombinationen geprüft. Jeder Kurzschluss wird dabei zweimal gesehen, einmal 
 
 
 #pagebreak()
-
-
-==== Testdauer
-#todo()[Ergänzen]
-
-/*
-Würde jeder IO einzeln über `Read Input 1 Bit` gelesen, wären pro getriebenem IO $N = 32$ Lesezugriffe nötig. Das Objekt `Read Input 8 Bit` liefert dagegen die Pegel von 8 IOs mit einem einzigen @SDO\-Zugriff. Damit lassen sich alle 32 IOs eines Bricks mit $G = N / 8 = 4$ Zugriffen lesen.
-
-Es gelten dieselben Variablen wie beim digitalen Loopback-Test. Zusätzlich ist $G = 4$ die Anzahl Zugriffe, um alle IOs eines Bricks zu lesen.
-
-*Vorbereitung:* Auf beiden Bricks wird die Bankspannung gesetzt ($2K$ Zugriffe), alle IOs als Eingang konfiguriert ($N$ Zugriffe) und der Pull-Down-Widerstand eingeschaltet ($N$ Zugriffe).
-
-*Durchführung:* Pro IO wird der Ausgang vorbereitet (Pegel `LOW` vorgeben und auf Ausgang schalten, 2 Zugriffe), auf `HIGH` gesetzt (1 Zugriff) und alle Eingänge gelesen ($G$ Zugriffe). Danach wird der IO wieder auf `LOW` gesetzt und als Eingang konfiguriert (2 Zugriffe). Es wird nur in eine Richtung getrieben und nur ein Pegel geprüft.
-
-*Abschluss:* Auf beiden Bricks werden alle IOs als Eingang konfiguriert und die Pull-Widerstände ausgeschaltet ($2N$ Zugriffe pro Brick).
-
-$
-  "SDO"_"total" &= underbrace(B (2K + 2N), "Vorbereitung") + underbrace(N (5 + G), "Durchführung") + underbrace(2 B N, "Abschluss") \
-  &= 136 + 288 + 128 = 552
-$
-
-$
-  t_"total" &approx "SDO"_"total" dot t_"SDO" + N dot t_"settle" \
-  &= 552 dot 1.12"ms" + 32 dot 5"ms" approx 0.78"s"
-$
-
-Mit Einzelzugriffen über `Read Input 1 Bit` wären es in der Durchführung $N (5 + N) = 1184$ statt $288$ Zugriffe. Die Testdauer würde damit auf rund $1.78"s"$ steigen.
-
-Die gemessene Testdauer von $0.854"s"$ stimmt gut mit dieser Abschätzung überein.
-*/
-#pagebreak()
-
 
 === Umsetzung
 
