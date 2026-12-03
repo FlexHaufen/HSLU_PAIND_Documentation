@@ -46,26 +46,6 @@ Die nachfolgenden Punkte gehören nicht zum Umfang dieses Projekts:
 - Entwicklung zusätzlicher Hardware zur Durchführung der Tests
 
 
-// TODO
-#text(fill: red)[
-
-Ziel ist es die Folgenden potentiellen Fehler festzustellen:
-
-- Leitung / Verbindung:
-  - Unterbrüche (Stecker, Lötstellen)
-  - Kurzschlüsse zu GND / VCC
-  - Kurzschlüsse zwischen IOs
-
-- Eingänge
-- Ausgänge
-- Pull-Widerstände
-
-- Kommunikation
-  - Keine Antwort, Falsche NodeID oder Slot
-  - Falsche Identität
-
-]
-
 #pagebreak()
 
 #page(flipped: true)[
