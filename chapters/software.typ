@@ -170,8 +170,8 @@ self.__tests = [
     CommunicationTest(),
     DigitalIoLoopbackTest(),
     AnalogIoLoopbackTest(),
-    WalkingOneTest(),
     PullResistorTest(),
+    WalkingOneTest(),
     ExampleTest(),          # new test
 ]
 ```

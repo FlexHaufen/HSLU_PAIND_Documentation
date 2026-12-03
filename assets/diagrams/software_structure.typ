@@ -27,8 +27,8 @@
     node((0, 3), [*Communication*], fill: stddoc.cyan, name: <t0>),
     node((1, 3), [*Digital IO*], fill: stddoc.cyan, name: <t1>),
     node((2, 3), [*Analog IO*], fill: stddoc.cyan, name: <t2>),
-    node((3, 3), [*Walking One*], fill: stddoc.cyan, name: <t3>),
-    node((4, 3), [*Pull Resistors*], fill: stddoc.cyan, name: <t4>),
+    node((3, 3), [*Pull Resistors*], fill: stddoc.cyan, name: <t3>),
+    node((4, 3), [*Walking One*], fill: stddoc.cyan, name: <t4>),
     node((5, 3), [*Neuer Test*], stroke: new-stroke, name: <t5>),
     node(enclose: (<t0>, <t5>), inset: 8pt, stroke: (paint: stddoc.blue, dash: "dotted"), name: <tests>),
 
