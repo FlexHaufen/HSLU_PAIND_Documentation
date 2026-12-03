@@ -35,7 +35,7 @@ Das Blockschaltbild eines einzelnen IOs sieht dabei wie folgt aus:
 #pagebreak()
 
 
-== IO Selftest BP
+== IO Selftest Baseplane
 Um die IO-Bricks gegenseitig zu testen steht eine Basisplatte zur Verfügung.
 Auf dieser können zwei IO-Bricks auf die PCIEx4 Stecker aufgesteckt werden und deren IOs über Jumper verbunden werden.
 

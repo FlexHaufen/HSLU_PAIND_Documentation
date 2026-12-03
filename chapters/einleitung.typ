@@ -167,6 +167,12 @@ Die Prioritäten sind dabei von 1 bis 3 verteilt. Wobei Anforderungen mit Priori
 
 == Use Case
 
+
+
+// TODO:  Genauer usecase bei toradex nachfragen
+//        Falls noch undefiniert so notieren
+
+
 Der "Use Case" (Anwendungsfall) ist im unten gezeigten Diagramm abgebildet.
 
 
