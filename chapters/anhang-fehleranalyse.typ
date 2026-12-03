@@ -88,19 +88,13 @@ Status: #ok (Test implementiert), #plan (Work In Progress), #open (Test nicht im
         [Loopback Test],
         [#ok],
 
-        [D4], [Lötstelle Pegelwandler - Steckerkontakt],
-        [Unterbruch],
-        [Leitung unterbrochen],
-        [Digitaler Loopback: nicht zuverlässig, die floatende Leitung behält ihren letzten Pegel (*entgegengesetzter Pull beim Empfänger* noch nicht umgesetzt). Analoger Loopback: Unterbruch wird erkannt (Remote-Spannung falsch), aber als defekter analoger Eingang beider Bricks gemeldet],
-        [#plan],
-
-        [D5], [Pin-Knoten],
+        [D4], [Pin-Knoten],
         [Kurzschluss nach V#sub[Bank] / GND],
         [Leitung bleibt HIGH],
         [Loopback-Test],
         [#ok],
 
-        [D6], [Benachbarte Pins],
+        [D5], [Benachbarte Pins],
         [Lötbrücke zwischen zwei IOs],
         [Zweiter IO folgt dem ersten],
         [Walking One (alle 32 IOs lesen)],
